@@ -14,22 +14,8 @@ class Freeze(object):
         self.lines = []
 
     def get(self):
-        output = subprocess.check_output(args=["pip", "freeze"], cwd=os.getcwd())
-
-        for line in output.split(b"\n"):
-            line = line.decode("utf-8").strip()
-            self.lines.append(line)
+        pass
 
     def find(self, pattern):
         """ Find a pattern or package in pip list """
-        FOUND = []
-
-        # Get a pip freeze if we haven't already
-        if not self.lines:
-            self.get()
-
-        for l in self.lines:
-            if pattern.lower() in l.lower():
-                FOUND.append(l)
-
-        return FOUND
+        pass
